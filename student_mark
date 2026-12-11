@@ -1,0 +1,72 @@
+class Student:
+    def __init__(self, name, marks):
+        if not 0 <= marks <= 100:
+            raise ValueError("Marks must be between 0 and 100")
+
+        self.name = name
+        self.marks = marks
+
+    def calculate_grade(self):
+        if 90 <= self.marks <= 100:
+            return "A"
+        elif 75 <= self.marks <= 89:
+            return "B"
+        elif 50 <= self.marks <= 74:
+            return "C"
+        else:
+            return "Needs improvement"
+
+    def display_result(self):
+        print("\nStudent Name:", self.name)
+        print("Marks:", self.marks)
+        print("Grade:", self.calculate_grade())
+
+
+def main():
+    students = []
+
+    print("STUDENT GRADE MANAGEMENT SYSTEM")
+
+    try:
+        count = int(input("Enter number of students: "))
+
+        if count <= 0:
+            print("Enter a valid number.")
+            return
+
+        for i in range(count):
+            print("\nStudent", i + 1)
+
+            name = input("Enter name: ").strip()
+
+            if not name:
+                print("Name cannot be empty.")
+                continue
+
+            try:
+                marks = float(input("Enter marks: "))
+
+                if not marks.is_integer():
+                    print("Enter whole-number marks.")
+                    continue
+
+                student = Student(name, int(marks))
+                students.append(student)
+
+            except ValueError as error:
+                print("Invalid input:", error)
+
+        print("\n===== STUDENT RESULTS =====")
+
+        if not students:
+            print("No valid student records.")
+        else:
+            for student in students:
+                student.display_result()
+
+    except ValueError:
+        print("Please enter a valid student count.")
+
+
+if __name__ == "__main__":
+    main()
